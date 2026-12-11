@@ -1,0 +1,1399 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KnowSpace | فضاء المذاكرة والتركيز</title>
+    <!-- استدعاء خطوط عربية عصرية وأنيقة -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Outfit:wght@500;700;800&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS للتنسيق السريع والمتجاوب -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --bg-deep: #0b0719;
+            --bg-card: rgba(24, 16, 54, 0.72);
+            --purple-primary: #8b5cf6;
+            --purple-light: #c4b5fd;
+            --lavender: #a78bfa;
+            --navy: #0B132B;
+            --cyan: #00E5FF;
+            --border-glow: rgba(139, 92, 246, 0.35);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        .font-en {
+            font-family: 'Outfit', sans-serif;
+        }
+
+        body {
+            background: radial-gradient(circle at top center, #1f1147 0%, #0d0821 55%, #070412 100%);
+            color: #f3e8ff;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* شريط المصمم المتحرك أعلى الصفحة */
+        .top-creator-bar {
+            background: linear-gradient(90deg, #0B132B, #2e1065, #1e1b4b, #0B132B);
+            background-size: 200% 200%;
+            animation: gradientFlow 8s ease infinite;
+            border-bottom: 1px solid rgba(0, 229, 255, 0.25);
+            overflow: hidden;
+            position: relative;
+            z-index: 40;
+        }
+
+        .creator-float {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            animation: gentleSlide 6s ease-in-out infinite alternate;
+            text-shadow: 0 0 10px rgba(0, 229, 255, 0.6);
+        }
+
+        @keyframes gentleSlide {
+            0% { transform: translateX(-18px); }
+            100% { transform: translateX(18px); }
+        }
+
+        @keyframes gradientFlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* شاشة الانترو الافتتاحية (4 ثوانٍ) */
+        #intro-screen {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: radial-gradient(circle at center, #180d3d 0%, #090518 70%, #04020a 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.8s;
+        }
+
+        #intro-screen.hidden-intro {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .intro-logo-wrap {
+            animation: introScaleIn 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            filter: drop-shadow(0 0 28px rgba(0, 229, 255, 0.35));
+        }
+
+        @keyframes introScaleIn {
+            0% { opacity: 0; transform: scale(0.75) translateY(20px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .intro-orbit-star {
+            animation: starPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes starPulse {
+            0%, 100% { transform: scale(1); opacity: 0.9; }
+            50% { transform: scale(1.25); opacity: 1; }
+        }
+
+        .intro-designer-anim {
+            opacity: 0;
+            animation: designerReveal 1.2s ease-out 0.7s forwards, floatingText 3s ease-in-out 1.9s infinite alternate;
+        }
+
+        @keyframes designerReveal {
+            0% { opacity: 0; transform: translateY(15px); letter-spacing: 4px; }
+            100% { opacity: 1; transform: translateY(0); letter-spacing: 1px; }
+        }
+
+        @keyframes floatingText {
+            0% { transform: translateY(0px); text-shadow: 0 0 12px rgba(0, 229, 255, 0.5); }
+            100% { transform: translateY(-5px); text-shadow: 0 0 22px rgba(167, 139, 250, 0.9); }
+        }
+
+        .intro-institute-anim {
+            opacity: 0;
+            animation: fadeUpSimple 1s ease-out 1.2s forwards;
+        }
+
+        @keyframes fadeUpSimple {
+            0% { opacity: 0; transform: translateY(12px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        .intro-progress-bar {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #00E5FF, #8b5cf6, #e879f9);
+            animation: introProgress 4s linear forwards;
+        }
+
+        @keyframes introProgress {
+            0% { width: 0%; }
+            100% { width: 100%; }
+        }
+
+        /* البطاقات الزجاجية البنفسجية */
+        .glass-panel {
+            background: var(--bg-card);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid var(--border-glow);
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        }
+
+        /* شريط المواد القابل للفتح والإغلاق */
+        .subjects-drawer {
+            max-height: 500px;
+            opacity: 1;
+            overflow: hidden;
+            transition: max-height 0.45s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.35s ease, padding 0.35s ease;
+        }
+
+        .subjects-drawer.collapsed {
+            max-height: 0;
+            opacity: 0;
+            padding-top: 0 !important;
+            padding-bottom: 0 !important;
+            border-color: transparent;
+        }
+
+        .subject-pill {
+            background: rgba(30, 20, 68, 0.8);
+            border: 1px solid rgba(167, 139, 250, 0.25);
+            transition: all 0.25s ease;
+            cursor: pointer;
+        }
+
+        .subject-pill:hover {
+            transform: translateY(-2px);
+            border-color: #00E5FF;
+            background: rgba(46, 26, 102, 0.95);
+            box-shadow: 0 4px 15px rgba(0, 229, 255, 0.2);
+        }
+
+        .subject-pill.active {
+            background: linear-gradient(135deg, #6d28d9 0%, #3b0764 100%);
+            border-color: #00E5FF;
+            box-shadow: 0 0 20px rgba(139, 92, 246, 0.55), inset 0 0 10px rgba(0, 229, 255, 0.25);
+            color: #ffffff;
+        }
+
+        /* حاوية الأرض التفاعلية */
+        .landscape-container {
+            position: relative;
+            width: 100%;
+            height: 360px;
+            border-radius: 1.25rem;
+            overflow: hidden;
+            border: 1px solid rgba(167, 139, 250, 0.4);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+            transition: all 0.4s ease;
+        }
+
+        /* وضع عرض الأرض كاملة */
+        .landscape-container.full-landscape {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            border-radius: 0;
+            z-index: 80;
+            border: none;
+        }
+
+        canvas#natureCanvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* أزرار مخصصة بتأثيرات أنيقة */
+        .btn-glow {
+            background: linear-gradient(135deg, #7c3aed 0%, #4c1d95 100%);
+            border: 1px solid rgba(196, 181, 253, 0.4);
+            box-shadow: 0 4px 15px rgba(124, 58, 237, 0.4);
+            transition: all 0.2s ease;
+        }
+
+        .btn-glow:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 22px rgba(0, 229, 255, 0.35);
+            border-color: #00E5FF;
+        }
+
+        .btn-glow:active {
+            transform: scale(0.97);
+        }
+
+        /* شريط تمرير مستوى الصوت */
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            background: rgba(139, 92, 246, 0.25);
+            height: 6px;
+            border-radius: 999px;
+            outline: none;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: #00E5FF;
+            cursor: pointer;
+            box-shadow: 0 0 10px rgba(0, 229, 255, 0.8);
+            border: 2px solid #0B132B;
+        }
+
+        /* إشعارات مخصصة بديلة لـ alert */
+        #toast-box {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            z-index: 9990;
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s;
+            opacity: 0;
+        }
+
+        #toast-box.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="selection:bg-purple-600 selection:text-white">
+
+    <!-- ==================== 1. شاشة الانترو الافتتاحية (4 ثوانٍ) ==================== -->
+    <div id="intro-screen">
+        <div class="intro-logo-wrap flex flex-col items-center px-4 text-center">
+            <!-- شعار KnowSpace الهندسي المبتكر يدمج K و S مع مسار صاعد ونجمة -->
+            <svg width="160" height="160" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" class="mb-4">
+                <defs>
+                    <linearGradient id="ksGradMain" x1="20" y1="180" x2="180" y2="20" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#0B132B"/>
+                        <stop offset="45%" stop-color="#3b82f6"/>
+                        <stop offset="100%" stop-color="#00E5FF"/>
+                    </linearGradient>
+                    <linearGradient id="ksGradAccent" x1="30" y1="30" x2="170" y2="170" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#a855f7"/>
+                        <stop offset="100%" stop-color="#00E5FF"/>
+                    </linearGradient>
+                    <filter id="neonGlow" x="-20%" y="-20%" width="140%" height="140%">
+                        <feGaussianBlur stdDeviation="4" result="blur" />
+                        <feComposite in="SourceGraphic" in2="blur" operator="over" />
+                    </filter>
+                </defs>
+
+                <!-- هالة دائرية خلفية -->
+                <circle cx="100" cy="100" r="82" stroke="url(#ksGradMain)" stroke-width="2.5" stroke-dasharray="10 6" opacity="0.55"/>
+                <circle cx="100" cy="100" r="68" fill="#0B132B" fill-opacity="0.75" stroke="url(#ksGradAccent)" stroke-width="1.5"/>
+
+                <!-- حرف K هندسي انسيابي (العمود الأيسر والذراعان) -->
+                <path d="M56 54V146" stroke="url(#ksGradMain)" stroke-width="11" stroke-linecap="round"/>
+                <path d="M98 56L60 100L98 144" stroke="url(#ksGradMain)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+
+                <!-- حرف S هندسي انسيابي متداخل -->
+                <path d="M144 66C144 55 128 50 115 56C102 62 103 78 118 88L133 98C148 108 148 128 133 138C118 147 101 141 99 130" 
+                      stroke="url(#ksGradAccent)" stroke-width="10" stroke-linecap="round" filter="url(#neonGlow)"/>
+
+                <!-- المسار الصاعد الذي يخترق الحرفين نحو الطموح -->
+                <path d="M36 146C72 132 118 96 164 42" stroke="#00E5FF" stroke-width="4" stroke-linecap="round" stroke-dasharray="140" stroke-dashoffset="0"/>
+
+                <!-- النجمة الساطعة في قمة المسار الصاعد -->
+                <g class="intro-orbit-star" style="transform-origin: 166px 40px;">
+                    <path d="M166 24L170 36L182 40L170 44L166 56L162 44L150 40L162 36L166 24Z" fill="#00E5FF" filter="url(#neonGlow)"/>
+                </g>
+            </svg>
+
+            <!-- اسم المنصة -->
+            <h1 class="font-en text-4xl sm:text-5xl font-extrabold tracking-wider bg-gradient-to-l from-cyan-300 via-purple-300 to-indigo-400 bg-clip-text text-transparent">
+                KnowSpace
+            </h1>
+
+            <!-- اسم المصمم المتحرك تحت الشعار -->
+            <div class="intro-designer-anim mt-3 px-4 py-1 rounded-full border border-cyan-400/30 bg-indigo-950/60">
+                <span class="font-en text-sm sm:text-base font-bold text-cyan-300 tracking-wide">
+                    Py Eng : Karim Hany
+                </span>
+            </div>
+
+            <!-- اسم المعهد والفرقة تحت الشعار -->
+            <p class="intro-institute-anim mt-4 text-sm sm:text-lg font-bold text-purple-200/95 max-w-md leading-relaxed">
+                طلاب المعهد العالي للحاسب الآلي وإدارة الاعمال : الفرقة الثانيه
+            </p>
+
+            <!-- شريط تقدم الانترو (4 ثوانٍ) -->
+            <div class="w-56 h-1.5 bg-purple-950/80 rounded-full overflow-hidden mt-6 border border-purple-500/30">
+                <div class="intro-progress-bar"></div>
+            </div>
+
+            <button id="enterNowBtn" class="mt-4 text-xs text-purple-300/75 hover:text-cyan-300 transition underline">
+                تفعيل الصوت والدخول مباشرة
+            </button>
+        </div>
+    </div>
+
+    <!-- ==================== 2. الشريط العلوي المتحرك باسم المصمم ==================== -->
+    <div class="top-creator-bar py-1.5 px-4 text-center">
+        <div class="creator-float">
+            <span class="inline-block w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
+            <span class="font-en text-xs sm:text-sm font-bold tracking-wider text-cyan-300">
+                Py Eng : Karim Hany
+            </span>
+        </div>
+    </div>
+
+    <!-- ==================== 3. الهيدر الرئيسي والتبويبات ==================== -->
+    <header class="max-w-6xl mx-auto px-4 pt-4 pb-2">
+        <div class="glass-panel rounded-2xl p-4 flex flex-col md:flex-row items-center justify-between gap-4">
+            <!-- الشعار والعنوان -->
+            <div class="flex items-center gap-3.5 text-center md:text-right">
+                <div class="w-14 h-14 rounded-2xl bg-[#0B132B] border border-cyan-400/40 flex items-center justify-center shadow-lg shadow-cyan-500/10 shrink-0">
+                    <svg width="42" height="42" viewBox="0 0 200 200" fill="none">
+                        <path d="M56 54V146" stroke="#38bdf8" stroke-width="14" stroke-linecap="round"/>
+                        <path d="M98 56L60 100L98 144" stroke="#00E5FF" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M144 66C144 55 128 50 115 56C102 62 103 78 118 88L133 98C148 108 148 128 133 138C118 147 101 141 99 130" stroke="#a855f7" stroke-width="13" stroke-linecap="round"/>
+                        <path d="M36 146C72 132 118 96 164 42" stroke="#00E5FF" stroke-width="6" stroke-linecap="round"/>
+                        <path d="M166 24L170 36L182 40L170 44L166 56L162 44L150 40L162 36L166 24Z" fill="#00E5FF"/>
+                    </svg>
+                </div>
+                <div>
+                    <div class="flex items-center justify-center md:justify-start gap-2">
+                        <h2 class="font-en text-2xl font-extrabold bg-gradient-to-l from-cyan-300 to-purple-300 bg-clip-text text-transparent">
+                            KnowSpace
+                        </h2>
+                        <span class="text-[11px] px-2 py-0.5 rounded-full bg-purple-600/30 border border-purple-400/30 text-purple-200">
+                            بيئة التركيز
+                        </span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-purple-200/85 font-semibold mt-0.5">
+                        طلاب المعهد العالي للحاسب الآلي وإدارة الاعمال : الفرقة الثانيه
+                    </p>
+                </div>
+            </div>
+
+            <!-- أزرار التنقل بين التبويبات والتحكم بالصوت -->
+            <div class="flex flex-wrap items-center justify-center gap-2.5">
+                <button id="tabStudyBtn" onclick="switchTab('study')" class="px-4 py-2 rounded-xl font-bold text-sm flex items-center gap-2 transition bg-purple-600 text-white shadow-lg shadow-purple-600/30 border border-cyan-400/50">
+                    <span>🌿</span>
+                    <span>مساحة المذاكرة</span>
+                </button>
+                <button id="tabLogBtn" onclick="switchTab('log')" class="px-4 py-2 rounded-xl font-bold text-sm flex items-center gap-2 transition bg-purple-950/70 text-purple-200 hover:bg-purple-900 border border-purple-500/30">
+                    <span>📊</span>
+                    <span>السجل الدراسي</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== 4. المحتوى الرئيسي ==================== -->
+    <main class="max-w-6xl mx-auto px-4 py-3 space-y-4">
+
+        <!-- تبويب مساحة المذاكرة -->
+        <section id="studyView" class="space-y-4">
+
+            <!-- شريط المواد القابل للفتح والإغلاق -->
+            <div class="glass-panel rounded-2xl overflow-hidden">
+                <div class="px-4 py-3 flex items-center justify-between bg-purple-950/50 border-b border-purple-500/20">
+                    <div class="flex items-center gap-2.5">
+                        <span class="text-lg">📚</span>
+                        <h3 class="font-bold text-sm sm:text-base text-purple-100">
+                            المواد الدراسية
+                        </h3>
+                        <span id="currentSubjectBadge" class="text-xs px-2.5 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-400/30 font-semibold">
+                            المختارة: البرمجة الهيكلية
+                        </span>
+                    </div>
+                    <button id="toggleSubjectsBtn" onclick="toggleSubjectsBar()" class="px-3 py-1.5 rounded-xl bg-purple-800/60 hover:bg-purple-700/80 text-xs sm:text-sm font-bold text-purple-100 border border-purple-400/30 flex items-center gap-1.5 transition">
+                        <span id="toggleSubjectsText">إغلاق الشريط</span>
+                        <svg id="toggleSubjectsIcon" class="w-4 h-4 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- قائمة المواد الـ 6 -->
+                <div id="subjectsDrawer" class="subjects-drawer p-4">
+                    <div id="subjectsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+                        <!-- يتم توليد الأزرار عبر JavaScript -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- خانة الوقت والأرض التفاعلية -->
+            <div class="glass-panel rounded-2xl p-4 space-y-4">
+                <!-- شريط أدوات البيئة والصوت -->
+                <div class="flex flex-wrap items-center justify-between gap-3 bg-purple-950/40 p-3 rounded-xl border border-purple-500/20">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <!-- زر التبديل بين الليل والنهار -->
+                        <button id="themeToggleBtn" onclick="toggleDayNight()" class="px-3.5 py-2 rounded-xl bg-indigo-950 hover:bg-indigo-900 border border-purple-400/30 text-xs sm:text-sm font-bold flex items-center gap-2 transition">
+                            <span id="themeIcon">🌙</span>
+                            <span id="themeLabel">وضع ليلي (قمر ونجوم)</span>
+                        </button>
+
+                        <!-- زر عرض الأرض كاملة -->
+                        <button id="fullViewBtn" onclick="toggleFullLandscape()" class="px-3.5 py-2 rounded-xl bg-purple-900/70 hover:bg-purple-800 border border-cyan-400/30 text-cyan-200 text-xs sm:text-sm font-bold flex items-center gap-2 transition">
+                            <span>⛶</span>
+                            <span>عرض الأرض كاملة</span>
+                        </button>
+                    </div>
+
+                    <!-- التحكم في مستوى الصوت -->
+                    <div class="flex items-center gap-3 bg-[#0b0719]/70 px-3.5 py-2 rounded-xl border border-purple-500/25">
+                        <button id="muteBtn" onclick="toggleMute()" class="text-cyan-300 hover:text-white transition" title="كتم / تشغيل الصوت">
+                            <span id="volumeIcon" class="text-base">🔊</span>
+                        </button>
+                        <span class="text-xs text-purple-200 hidden sm:inline">مستوى الصوت:</span>
+                        <input type="range" id="volumeSlider" min="0" max="100" value="55" oninput="updateVolume(this.value)" class="w-24 sm:w-28">
+                        <span id="volumePercent" class="font-en text-xs text-cyan-300 w-8 text-left">55%</span>
+                    </div>
+                </div>
+
+                <!-- منطقة الأرض الواسعة التفاعلية (Canvas) -->
+                <div id="landscapeContainer" class="landscape-container">
+                    <canvas id="natureCanvas"></canvas>
+
+                    <!-- تراكب العداد التصاعدي فوق الأرض -->
+                    <div class="absolute top-4 left-1/2 -translate-x-1/2 flex flex-col items-center pointer-events-none w-full px-4">
+                        <div class="bg-[#090518]/65 backdrop-blur-md border border-purple-400/35 px-6 py-2.5 rounded-2xl shadow-2xl text-center">
+                            <div class="text-[11px] sm:text-xs text-cyan-300 font-bold mb-0.5" id="activeSubjectDisplay">
+                                المادة: البرمجة الهيكلية
+                            </div>
+                            <div id="timerDisplay" class="font-en text-3xl sm:text-5xl font-extrabold tracking-widest text-white drop-shadow-[0_0_12px_rgba(167,139,250,0.8)]">
+                                00:00:00
+                            </div>
+                            <div class="text-[11px] text-purple-200/85 mt-1 flex items-center justify-center gap-3">
+                                <span>🌸 أزهار اللافندر المزروعة: <strong id="lavenderCount" class="text-cyan-300 font-en">0</strong></span>
+                                <span class="hidden sm:inline">|</span>
+                                <span class="hidden sm:inline">تنبت زهرة كل 10 ثوانٍ</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- أزرار التحكم داخل وضع ملء الأرض (تظهر فقط عند تكبير الأرض كاملة) -->
+                    <div id="fullViewControls" class="hidden absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-wrap items-center justify-center gap-3 bg-[#090518]/80 backdrop-blur-md p-3 rounded-2xl border border-purple-400/40 shadow-2xl z-20">
+                        <button onclick="startTimer()" class="btn-glow px-4 py-2 rounded-xl text-sm font-bold text-white flex items-center gap-1.5">
+                            <span>▶</span> ابدأ
+                        </button>
+                        <button onclick="pauseTimer()" class="px-4 py-2 rounded-xl bg-amber-600/80 hover:bg-amber-600 text-sm font-bold text-white flex items-center gap-1.5 transition">
+                            <span>⏸</span> إيقاف مؤقت
+                        </button>
+                        <button onclick="stopAndSaveSession()" class="px-4 py-2 rounded-xl bg-rose-600/85 hover:bg-rose-600 text-sm font-bold text-white flex items-center gap-1.5 transition">
+                            <span>⏹</span> إنهاء وحفظ
+                        </button>
+                        <button onclick="toggleDayNight()" class="px-3.5 py-2 rounded-xl bg-indigo-900/90 text-xs font-bold text-purple-100 border border-purple-400/30">
+                            تبديل الليل/النهار
+                        </button>
+                        <button onclick="toggleFullLandscape()" class="px-3.5 py-2 rounded-xl bg-cyan-600/80 hover:bg-cyan-500 text-xs font-bold text-slate-950">
+                            تصغير العرض ✕
+                        </button>
+                    </div>
+                </div>
+
+                <!-- أزرار التحكم الرئيسية بالمؤقت -->
+                <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
+                    <button id="startBtn" onclick="startTimer()" class="btn-glow px-6 py-3 rounded-xl font-bold text-sm sm:text-base text-white flex items-center gap-2">
+                        <span>▶</span>
+                        <span>ابدأ المذاكرة</span>
+                    </button>
+
+                    <button id="pauseBtn" onclick="pauseTimer()" class="px-5 py-3 rounded-xl font-bold text-sm sm:text-base bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 border border-amber-400/40 flex items-center gap-2 transition">
+                        <span>⏸</span>
+                        <span>إيقاف مؤقت</span>
+                    </button>
+
+                    <button id="stopBtn" onclick="stopAndSaveSession()" class="px-5 py-3 rounded-xl font-bold text-sm sm:text-base bg-rose-500/20 hover:bg-rose-500/30 text-rose-200 border border-rose-400/40 flex items-center gap-2 transition">
+                        <span>⏹</span>
+                        <span>إنهاء الجلسة وحفظها</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 5. تبويب السجل الدراسي ==================== -->
+        <section id="logView" class="hidden space-y-4">
+            <div class="glass-panel rounded-2xl p-5 space-y-5">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-purple-500/25 pb-4">
+                    <div>
+                        <h3 class="text-xl font-extrabold text-white flex items-center gap-2">
+                            <span>📊</span>
+                            <span>السجل الدراسي للمواد</span>
+                        </h3>
+                        <p class="text-xs sm:text-sm text-purple-200/80 mt-1">
+                            إجمالي ساعات ودقائق المذاكرة المسجلة لكل مادة دراسية
+                        </p>
+                    </div>
+
+                    <div class="flex items-center gap-3">
+                        <div class="bg-purple-950/80 border border-cyan-400/35 px-4 py-2 rounded-xl text-center">
+                            <div class="text-[11px] text-purple-300">المجموع الكلي</div>
+                            <div id="totalOverallTime" class="font-en text-lg font-extrabold text-cyan-300">00:00:00</div>
+                        </div>
+                        <button onclick="requestResetLog()" class="px-3.5 py-2.5 rounded-xl bg-rose-950/70 hover:bg-rose-900 border border-rose-500/40 text-xs font-bold text-rose-200 transition">
+                            تصفير السجل
+                        </button>
+                    </div>
+                </div>
+
+                <!-- بطاقات السجل لكل مادة -->
+                <div id="studyLogCards" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- يتم توليد البطاقات ديناميكياً -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- صندوق الإشعارات والتأكيد المخصص -->
+    <div id="toast-box" class="glass-panel px-5 py-3 rounded-2xl border border-cyan-400/50 shadow-2xl flex items-center gap-3">
+        <span id="toastIcon" class="text-lg">✨</span>
+        <span id="toastMessage" class="text-sm font-bold text-white"></span>
+        <div id="toastConfirmActions" class="hidden flex items-center gap-2 mr-2">
+            <button onclick="confirmResetAction()" class="px-3 py-1 rounded-lg bg-rose-600 text-xs font-bold text-white">نعم، احذف</button>
+            <button onclick="hideToast()" class="px-3 py-1 rounded-lg bg-purple-800 text-xs font-bold text-white">إلغاء</button>
+        </div>
+    </div>
+
+    <script>
+        /* ==========================================================================
+           1. البيانات الأساسية والحالة العامة للتطبيق
+           ========================================================================== */
+        const SUBJECTS = [
+            "البرمجة الهيكلية",
+            "قواعد البيانات",
+            "إدارة الإنتاج",
+            "القانون التجاري",
+            "محاسبة الشركات",
+            "المصطلحات الإقتصادية باللغه الإنجليزيه"
+        ];
+
+        let currentSubject = SUBJECTS[0];
+        let isRunning = false;
+        let elapsedSeconds = 0;
+        let timerInterval = null;
+        let isNightMode = true;
+        let isFullLandscape = false;
+        let isSubjectsOpen = true;
+
+        // السجل الدراسي المحفوظ في المتصفح
+        let studyRecords = {};
+        SUBJECTS.forEach(sub => studyRecords[sub] = 0);
+
+        try {
+            const saved = localStorage.getItem('knowspace_study_records');
+            if (saved) {
+                const parsed = JSON.parse(saved);
+                SUBJECTS.forEach(sub => {
+                    if (typeof parsed[sub] === 'number') {
+                        studyRecords[sub] = parsed[sub];
+                    }
+                });
+            }
+        } catch (e) {
+            console.warn("LocalStorage unavailable", e);
+        }
+
+        /* ==========================================================================
+           2. محرك الصوت التفاعلي (Web Audio API) - بدون ملفات خارجية
+           ========================================================================== */
+        class SoundEngine {
+            constructor() {
+                this.ctx = null;
+                this.masterGain = null;
+                this.windNode = null;
+                this.windGain = null;
+                this.volume = 0.55;
+                this.isMuted = false;
+                this.isAmbientActive = false;
+            }
+
+            init() {
+                if (!this.ctx) {
+                    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                    this.ctx = new AudioCtx();
+                    this.masterGain = this.ctx.createGain();
+                    this.masterGain.gain.value = this.isMuted ? 0 : this.volume;
+                    this.masterGain.connect(this.ctx.destination);
+                }
+                if (this.ctx.state === 'suspended') {
+                    this.ctx.resume();
+                }
+            }
+
+            setVolume(val) {
+                this.volume = val / 100;
+                if (this.masterGain && !this.isMuted) {
+                    this.masterGain.gain.setTargetAtTime(this.volume, this.ctx.currentTime, 0.05);
+                }
+            }
+
+            toggleMute() {
+                this.isMuted = !this.isMuted;
+                if (this.masterGain) {
+                    this.masterGain.gain.setTargetAtTime(this.isMuted ? 0 : this.volume, this.ctx.currentTime, 0.05);
+                }
+                return this.isMuted;
+            }
+
+            // صوت التكة عند الضغط على الأزرار والعناصر
+            playClick() {
+                try {
+                    this.init();
+                    const now = this.ctx.currentTime;
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(780, now);
+                    osc.frequency.exponentialRampToValueAtTime(220, now + 0.045);
+
+                    gain.gain.setValueAtTime(0.28, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.045);
+
+                    osc.connect(gain);
+                    gain.connect(this.masterGain);
+
+                    osc.start(now);
+                    osc.stop(now + 0.05);
+                } catch (e) {}
+            }
+
+            // صوت الانترو الأنيق عند فتح الموقع
+            playIntroChime() {
+                try {
+                    this.init();
+                    const now = this.ctx.currentTime;
+                    const notes = [329.63, 440.00, 554.37, 659.25, 880.00]; // E4, A4, C#5, E5, A5
+                    notes.forEach((freq, idx) => {
+                        const osc = this.ctx.createOscillator();
+                        const gain = this.ctx.createGain();
+                        osc.type = 'sine';
+                        osc.frequency.setValueAtTime(freq, now + idx * 0.16);
+
+                        gain.gain.setValueAtTime(0.001, now + idx * 0.16);
+                        gain.gain.linearRampToValueAtTime(0.18, now + idx * 0.16 + 0.08);
+                        gain.gain.exponentialRampToValueAtTime(0.0008, now + idx * 0.16 + 1.8);
+
+                        osc.connect(gain);
+                        gain.connect(this.masterGain);
+
+                        osc.start(now + idx * 0.16);
+                        osc.stop(now + idx * 0.16 + 1.9);
+                    });
+                } catch (e) {}
+            }
+
+            // تشغيل نسيم الرياح المستمر عند بدء المذاكرة
+            startWind() {
+                try {
+                    this.init();
+                    if (this.isAmbientActive) return;
+                    this.isAmbientActive = true;
+
+                    const bufferSize = this.ctx.sampleRate * 3;
+                    const buffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
+                    const data = buffer.getChannelData(0);
+                    let lastOut = 0.0;
+                    for (let i = 0; i < bufferSize; i++) {
+                        const white = Math.random() * 2 - 1;
+                        data[i] = (lastOut + (0.02 * white)) / 1.02;
+                        lastOut = data[i];
+                        data[i] *= 2.5;
+                    }
+
+                    this.windNode = this.ctx.createBufferSource();
+                    this.windNode.buffer = buffer;
+                    this.windNode.loop = true;
+
+                    // فلتر لتنعيم الصوت ليحاكي نسيم الرياح المعتدل
+                    const filter = this.ctx.createBiquadFilter();
+                    filter.type = 'bandpass';
+                    filter.frequency.value = 340;
+                    filter.Q.value = 1.8;
+
+                    this.windGain = this.ctx.createGain();
+                    this.windGain.gain.setValueAtTime(0.001, this.ctx.currentTime);
+                    this.windGain.gain.linearRampToValueAtTime(0.32, this.ctx.currentTime + 1.5);
+
+                    this.windNode.connect(filter);
+                    filter.connect(this.windGain);
+                    this.windGain.connect(this.masterGain);
+
+                    this.windNode.start();
+                } catch (e) {}
+            }
+
+            // إيقاف نسيم الرياح عند الإيقاف المؤقت أو إنهاء الجلسة
+            stopWind() {
+                try {
+                    if (!this.isAmbientActive) return;
+                    this.isAmbientActive = false;
+                    if (this.windGain && this.ctx) {
+                        this.windGain.gain.setTargetAtTime(0.0001, this.ctx.currentTime, 0.3);
+                    }
+                    setTimeout(() => {
+                        if (this.windNode) {
+                            try { this.windNode.stop(); } catch (e) {}
+                            this.windNode.disconnect();
+                            this.windNode = null;
+                        }
+                    }, 400);
+                } catch (e) {}
+            }
+
+            // صوت البرق والرعد الخفيف المتزامن مع وميض السماء
+            playThunder() {
+                if (!this.isAmbientActive) return;
+                try {
+                    this.init();
+                    const now = this.ctx.currentTime;
+                    const duration = 2.2;
+                    const bufferSize = this.ctx.sampleRate * duration;
+                    const buffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
+                    const data = buffer.getChannelData(0);
+
+                    for (let i = 0; i < bufferSize; i++) {
+                        data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (this.ctx.sampleRate * 0.65));
+                    }
+
+                    const noise = this.ctx.createBufferSource();
+                    noise.buffer = buffer;
+
+                    const filter = this.ctx.createBiquadFilter();
+                    filter.type = 'lowpass';
+                    filter.frequency.setValueAtTime(280, now);
+                    filter.frequency.exponentialRampToValueAtTime(65, now + duration);
+
+                    const gain = this.ctx.createGain();
+                    gain.gain.setValueAtTime(0.45, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+                    noise.connect(filter);
+                    filter.connect(gain);
+                    gain.connect(this.masterGain);
+
+                    noise.start(now);
+                } catch (e) {}
+            }
+        }
+
+        const sound = new SoundEngine();
+
+        /* ==========================================================================
+           3. شاشة الانترو (4 ثوانٍ)
+           ========================================================================== */
+        window.addEventListener('DOMContentLoaded', () => {
+            renderSubjectsBar();
+            renderStudyLog();
+            initCanvas();
+            animateNature();
+
+            // محاولة تشغيل صوت الانترو تلقائياً
+            sound.playIntroChime();
+
+            // تفعيل الصوت عند أول لمسة في حال حظر المتصفح التشغيل التلقائي
+            const unlockAudio = () => {
+                sound.playIntroChime();
+                document.removeEventListener('click', unlockAudio);
+            };
+            document.addEventListener('click', unlockAudio, { once: true });
+
+            // إغلاق الانترو تلقائياً بعد 4 ثوانٍ
+            const introTimer = setTimeout(() => {
+                closeIntroScreen();
+            }, 4000);
+
+            document.getElementById('enterNowBtn').addEventListener('click', () => {
+                clearTimeout(introTimer);
+                sound.playClick();
+                closeIntroScreen();
+            });
+        });
+
+        function closeIntroScreen() {
+            const intro = document.getElementById('intro-screen');
+            if (intro && !intro.classList.contains('hidden-intro')) {
+                intro.classList.add('hidden-intro');
+            }
+        }
+
+        /* ==========================================================================
+           4. التحكم في الواجهة والتبويبات وشريط المواد
+           ========================================================================== */
+        function switchTab(tab) {
+            sound.playClick();
+            const studyView = document.getElementById('studyView');
+            const logView = document.getElementById('logView');
+            const tabStudyBtn = document.getElementById('tabStudyBtn');
+            const tabLogBtn = document.getElementById('tabLogBtn');
+
+            if (tab === 'study') {
+                studyView.classList.remove('hidden');
+                logView.classList.add('hidden');
+                tabStudyBtn.className = "px-4 py-2 rounded-xl font-bold text-sm flex items-center gap-2 transition bg-purple-600 text-white shadow-lg shadow-purple-600/30 border border-cyan-400/50";
+                tabLogBtn.className = "px-4 py-2 rounded-xl font-bold text-sm flex items-center gap-2 transition bg-purple-950/70 text-purple-200 hover:bg-purple-900 border border-purple-500/30";
+                resizeCanvas();
+            } else {
+                studyView.classList.add('hidden');
+                logView.classList.remove('hidden');
+                tabLogBtn.className = "px-4 py-2 rounded-xl font-bold text-sm flex items-center gap-2 transition bg-purple-600 text-white shadow-lg shadow-purple-600/30 border border-cyan-400/50";
+                tabStudyBtn.className = "px-4 py-2 rounded-xl font-bold text-sm flex items-center gap-2 transition bg-purple-950/70 text-purple-200 hover:bg-purple-900 border border-purple-500/30";
+                renderStudyLog();
+            }
+        }
+
+        function renderSubjectsBar() {
+            const grid = document.getElementById('subjectsGrid');
+            grid.innerHTML = '';
+
+            SUBJECTS.forEach(subject => {
+                const btn = document.createElement('button');
+                const isActive = subject === currentSubject;
+                btn.className = `subject-pill px-4 py-3 rounded-xl text-right font-bold text-xs sm:text-sm flex items-center justify-between ${isActive ? 'active' : 'text-purple-100'}`;
+                btn.innerHTML = `
+                    <span>${subject}</span>
+                    <span class="text-xs ${isActive ? 'text-cyan-300' : 'text-purple-400'}">${isActive ? '● نشطة' : 'اختر'}</span>
+                `;
+                btn.onclick = () => selectSubject(subject);
+                grid.appendChild(btn);
+            });
+        }
+
+        function selectSubject(subject) {
+            sound.playClick();
+            if (isRunning && elapsedSeconds > 0 && currentSubject !== subject) {
+                // حفظ الوقت السابق تلقائياً قبل الانتقال لمادة جديدة
+                studyRecords[currentSubject] += elapsedSeconds;
+                saveRecordsToStorage();
+                elapsedSeconds = 0;
+                flowers = [];
+                updateTimerDisplay();
+                showToast(`تم حفظ وقت "${currentSubject}" والانتقال إلى "${subject}"`, "💾");
+            }
+            currentSubject = subject;
+            document.getElementById('currentSubjectBadge').textContent = `المختارة: ${subject}`;
+            document.getElementById('activeSubjectDisplay').textContent = `المادة: ${subject}`;
+            renderSubjectsBar();
+        }
+
+        function toggleSubjectsBar() {
+            sound.playClick();
+            isSubjectsOpen = !isSubjectsOpen;
+            const drawer = document.getElementById('subjectsDrawer');
+            const text = document.getElementById('toggleSubjectsText');
+            const icon = document.getElementById('toggleSubjectsIcon');
+
+            if (isSubjectsOpen) {
+                drawer.classList.remove('collapsed');
+                text.textContent = 'إغلاق الشريط';
+                icon.style.transform = 'rotate(0deg)';
+            } else {
+                drawer.classList.add('collapsed');
+                text.textContent = 'فتح الشريط';
+                icon.style.transform = 'rotate(180deg)';
+            }
+        }
+
+        function toggleDayNight() {
+            sound.playClick();
+            isNightMode = !isNightMode;
+            const icon = document.getElementById('themeIcon');
+            const label = document.getElementById('themeLabel');
+            if (isNightMode) {
+                icon.textContent = '🌙';
+                label.textContent = 'وضع ليلي (قمر ونجوم)';
+            } else {
+                icon.textContent = '☀️';
+                label.textContent = 'وضع نهاري (شمس مشرقة)';
+            }
+        }
+
+        function toggleFullLandscape() {
+            sound.playClick();
+            isFullLandscape = !isFullLandscape;
+            const container = document.getElementById('landscapeContainer');
+            const fullControls = document.getElementById('fullViewControls');
+
+            if (isFullLandscape) {
+                container.classList.add('full-landscape');
+                fullControls.classList.remove('hidden');
+            } else {
+                container.classList.remove('full-landscape');
+                fullControls.classList.add('hidden');
+            }
+            setTimeout(resizeCanvas, 50);
+        }
+
+        function updateVolume(val) {
+            document.getElementById('volumePercent').textContent = `${val}%`;
+            sound.setVolume(val);
+            if (val > 0 && sound.isMuted) {
+                sound.isMuted = false;
+                document.getElementById('volumeIcon').textContent = '🔊';
+            }
+        }
+
+        function toggleMute() {
+            const muted = sound.toggleMute();
+            document.getElementById('volumeIcon').textContent = muted ? '🔇' : '🔊';
+            sound.playClick();
+        }
+
+        /* ==========================================================================
+           5. منطق المؤقت التصاعدي وإنبات أزهار اللافندر كل 10 ثوانٍ
+           ========================================================================== */
+        function formatTime(totalSec) {
+            const hrs = Math.floor(totalSec / 3600);
+            const mins = Math.floor((totalSec % 3600) / 60);
+            const secs = totalSec % 60;
+            return [hrs, mins, secs].map(v => String(v).padStart(2, '0')).join(':');
+        }
+
+        function updateTimerDisplay() {
+            document.getElementById('timerDisplay').textContent = formatTime(elapsedSeconds);
+            document.getElementById('lavenderCount').textContent = flowers.length;
+        }
+
+        function startTimer() {
+            sound.playClick();
+            if (isRunning) return;
+            isRunning = true;
+
+            // تشغيل أصوات الرياح والبرق تلقائياً مع بدء الجلسة
+            sound.startWind();
+
+            timerInterval = setInterval(() => {
+                elapsedSeconds++;
+                updateTimerDisplay();
+
+                // كل 10 ثوانٍ تنبت زهرة لافندر جديدة في الأرض
+                if (elapsedSeconds % 10 === 0) {
+                    spawnLavenderFlower();
+                }
+            }, 1000);
+
+            showToast(`بدأت جلسة مذاكرة: ${currentSubject}`, "🌿");
+        }
+
+        function pauseTimer() {
+            sound.playClick();
+            if (!isRunning) return;
+            isRunning = false;
+            clearInterval(timerInterval);
+            sound.stopWind();
+            showToast("تم إيقاف الجلسة مؤقتاً", "⏸");
+        }
+
+        function stopAndSaveSession() {
+            sound.playClick();
+            isRunning = false;
+            clearInterval(timerInterval);
+            sound.stopWind();
+
+            if (elapsedSeconds > 0) {
+                studyRecords[currentSubject] += elapsedSeconds;
+                saveRecordsToStorage();
+                showToast(`تم حفظ ${formatTime(elapsedSeconds)} في سجل "${currentSubject}"`, "✅");
+                elapsedSeconds = 0;
+                flowers = [];
+                updateTimerDisplay();
+                renderStudyLog();
+            } else {
+                showToast("الجلسة الحالية صفرية، ابدأ المذاكرة أولاً", "ℹ️");
+            }
+        }
+
+        function saveRecordsToStorage() {
+            try {
+                localStorage.setItem('knowspace_study_records', JSON.stringify(studyRecords));
+            } catch (e) {}
+        }
+
+        /* ==========================================================================
+           6. السجل الدراسي
+           ========================================================================== */
+        function renderStudyLog() {
+            const container = document.getElementById('studyLogCards');
+            container.innerHTML = '';
+
+            let totalAll = 0;
+            SUBJECTS.forEach(sub => totalAll += (studyRecords[sub] || 0));
+
+            document.getElementById('totalOverallTime').textContent = formatTime(totalAll);
+
+            SUBJECTS.forEach(sub => {
+                const sec = studyRecords[sub] || 0;
+                const percent = totalAll > 0 ? Math.round((sec / totalAll) * 100) : 0;
+
+                const card = document.createElement('div');
+                card.className = "bg-[#120b2e]/90 border border-purple-500/30 rounded-2xl p-4 flex flex-col justify-between gap-3 hover:border-cyan-400/50 transition";
+                card.innerHTML = `
+                    <div class="flex items-start justify-between gap-2">
+                        <div>
+                            <h4 class="font-bold text-sm sm:text-base text-purple-100">${sub}</h4>
+                            <span class="text-xs text-purple-300/75">نسبة الإنجاز من الإجمالي: ${percent}%</span>
+                        </div>
+                        <span class="font-en text-base sm:text-lg font-extrabold text-cyan-300 bg-cyan-950/50 px-3 py-1 rounded-xl border border-cyan-400/25">
+                            ${formatTime(sec)}
+                        </span>
+                    </div>
+                    <div class="w-full h-2 bg-purple-950 rounded-full overflow-hidden">
+                        <div class="h-full bg-gradient-to-l from-cyan-400 to-purple-500 rounded-full transition-all duration-500" style="width: ${percent}%"></div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function requestResetLog() {
+            sound.playClick();
+            const toast = document.getElementById('toast-box');
+            document.getElementById('toastIcon').textContent = '⚠️';
+            document.getElementById('toastMessage').textContent = 'هل تريد تصفير جميع أوقات السجل الدراسي؟';
+            document.getElementById('toastConfirmActions').classList.remove('hidden');
+            toast.classList.add('show');
+        }
+
+        function confirmResetAction() {
+            sound.playClick();
+            SUBJECTS.forEach(sub => studyRecords[sub] = 0);
+            saveRecordsToStorage();
+            renderStudyLog();
+            hideToast();
+            showToast("تم تصفير السجل الدراسي بنجاح", "🗑️");
+        }
+
+        let toastTimeout = null;
+        function showToast(msg, icon = "✨") {
+            clearTimeout(toastTimeout);
+            const toast = document.getElementById('toast-box');
+            document.getElementById('toastIcon').textContent = icon;
+            document.getElementById('toastMessage').textContent = msg;
+            document.getElementById('toastConfirmActions').classList.add('hidden');
+            toast.classList.add('show');
+
+            toastTimeout = setTimeout(() => {
+                hideToast();
+            }, 3200);
+        }
+
+        function hideToast() {
+            document.getElementById('toast-box').classList.remove('show');
+        }
+
+        /* ==========================================================================
+           7. محرك رسم الأرض الواسعة والرياح المعتدلة والبرق وأزهار اللافندر (Canvas)
+           ========================================================================== */
+        const canvas = document.getElementById('natureCanvas');
+        const ctx = canvas.getContext('2d');
+
+        let width = 0;
+        let height = 0;
+        let stars = [];
+        let clouds = [];
+        let windLines = [];
+        let grassBlades = [];
+        let flowers = [];
+        let lightningAlpha = 0;
+        let lightningBolt = null;
+        let nextLightningTime = Date.now() + 5000;
+        let windPhase = 0;
+
+        function initCanvas() {
+            resizeCanvas();
+            window.addEventListener('resize', resizeCanvas);
+
+            // توليد النجوم
+            stars = Array.from({ length: 75 }, () => ({
+                x: Math.random(),
+                y: Math.random() * 0.62,
+                r: Math.random() * 1.6 + 0.5,
+                twinkle: Math.random() * Math.PI * 2
+            }));
+
+            // توليد السحب
+            clouds = Array.from({ length: 5 }, (_, i) => ({
+                x: i * 0.25,
+                y: 0.12 + (i % 3) * 0.08,
+                scale: 0.7 + Math.random() * 0.5,
+                speed: 0.00018 + Math.random() * 0.00012
+            }));
+
+            // خطوط نسيم الرياح المعتدلة
+            windLines = Array.from({ length: 14 }, () => ({
+                x: Math.random(),
+                y: 0.25 + Math.random() * 0.55,
+                len: 60 + Math.random() * 90,
+                speed: 0.0028 + Math.random() * 0.0015 // سرعة رياح معتدلة طبيعية
+            }));
+        }
+
+        function resizeCanvas() {
+            const container = document.getElementById('landscapeContainer');
+            if (!container) return;
+            width = canvas.width = container.clientWidth;
+            height = canvas.height = container.clientHeight;
+
+            // توليد عشب الأرض الواسعة
+            const count = Math.floor(width / 7);
+            grassBlades = Array.from({ length: count }, (_, i) => ({
+                x: (i / count) * width + (Math.random() * 6 - 3),
+                yOffset: Math.random() * (height * 0.26),
+                h: 14 + Math.random() * 16,
+                phase: Math.random() * Math.PI * 2
+            }));
+        }
+
+        // إنبات زهرة لافندر جديدة في مكان عشوائي على الأرض
+        function spawnLavenderFlower() {
+            flowers.push({
+                xRatio: 0.06 + Math.random() * 0.88,
+                yRatio: 0.74 + Math.random() * 0.22,
+                growth: 0, // تنمو تدريجياً من 0 إلى 1
+                maxHeight: 46 + Math.random() * 24,
+                phase: Math.random() * Math.PI * 2
+            });
+        }
+
+        // توليد مسار البرق في السماء
+        function triggerLightning() {
+            lightningAlpha = 0.75;
+            const startX = width * (0.2 + Math.random() * 0.6);
+            let currX = startX;
+            let currY = 0;
+            const points = [{ x: currX, y: currY }];
+
+            while (currY < height * 0.65) {
+                currX += (Math.random() - 0.5) * 55;
+                currY += 20 + Math.random() * 25;
+                points.push({ x: currX, y: currY });
+            }
+            lightningBolt = points;
+
+            // تشغيل صوت البرق إذا كانت الجلسة نشطة
+            if (isRunning) {
+                sound.playThunder();
+            }
+        }
+
+        function animateNature() {
+            ctx.clearRect(0, 0, width, height);
+
+            // سرعة الرياح المعتدلة (لا سريعة ولا بطيئة)
+            windPhase += 0.032;
+
+            // 1. رسم السماء (ليلية أو نهارية)
+            const skyGrad = ctx.createLinearGradient(0, 0, 0, height * 0.75);
+            if (isNightMode) {
+                skyGrad.addColorStop(0, '#070414');
+                skyGrad.addColorStop(0.55, '#190e3d');
+                skyGrad.addColorStop(1, '#2e1666');
+            } else {
+                skyGrad.addColorStop(0, '#3b82f6');
+                skyGrad.addColorStop(0.55, '#a78bfa');
+                skyGrad.addColorStop(1, '#f5d0fe');
+            }
+            ctx.fillStyle = skyGrad;
+            ctx.fillRect(0, 0, width, height);
+
+            // وميض البرق في السماء
+            const now = Date.now();
+            if (now > nextLightningTime) {
+                triggerLightning();
+                nextLightningTime = now + (isRunning ? (7000 + Math.random() * 9000) : (12000 + Math.random() * 10000));
+            }
+
+            if (lightningAlpha > 0.01) {
+                ctx.fillStyle = `rgba(216, 180, 254, ${lightningAlpha * 0.35})`;
+                ctx.fillRect(0, 0, width, height);
+
+                if (lightningBolt && lightningAlpha > 0.25) {
+                    ctx.save();
+                    ctx.strokeStyle = `rgba(240, 249, 255, ${lightningAlpha})`;
+                    ctx.lineWidth = 2.5;
+                    ctx.shadowColor = '#00E5FF';
+                    ctx.shadowBlur = 18;
+                    ctx.beginPath();
+                    lightningBolt.forEach((pt, i) => {
+                        if (i === 0) ctx.moveTo(pt.x, pt.y);
+                        else ctx.lineTo(pt.x, pt.y);
+                    });
+                    ctx.stroke();
+                    ctx.restore();
+                }
+                lightningAlpha *= 0.88;
+            }
+
+            // 2. رسم القمر والنجوم (ليلاً) أو الشمس والسحب (نهاراً)
+            if (isNightMode) {
+                // النجوم المتلألئة
+                stars.forEach(s => {
+                    s.twinkle += 0.03;
+                    const alpha = 0.4 + Math.sin(s.twinkle) * 0.45;
+                    ctx.fillStyle = `rgba(255, 255, 255, ${alpha})`;
+                    ctx.beginPath();
+                    ctx.arc(s.x * width, s.y * height, s.r, 0, Math.PI * 2);
+                    ctx.fill();
+                });
+
+                // القمر المضيء
+                const moonX = width * 0.84;
+                const moonY = height * 0.18;
+                ctx.save();
+                ctx.shadowColor = '#e9d5ff';
+                ctx.shadowBlur = 30;
+                ctx.fillStyle = '#faf5ff';
+                ctx.beginPath();
+                ctx.arc(moonX, moonY, 26, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            } else {
+                // الشمس المشرقة
+                const sunX = width * 0.84;
+                const sunY = height * 0.18;
+                ctx.save();
+                ctx.shadowColor = '#fde047';
+                ctx.shadowBlur = 45;
+                ctx.fillStyle = '#fef08a';
+                ctx.beginPath();
+                ctx.arc(sunX, sunY, 32, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+
+            // السحب المتحركة بنعومة
+            clouds.forEach(c => {
+                c.x += c.speed;
+                if (c.x > 1.15) c.x = -0.15;
+                const cx = c.x * width;
+                const cy = c.y * height;
+                ctx.fillStyle = isNightMode ? 'rgba(88, 28, 135, 0.22)' : 'rgba(255, 255, 255, 0.55)';
+                ctx.beginPath();
+                ctx.arc(cx, cy, 24 * c.scale, 0, Math.PI * 2);
+                ctx.arc(cx + 22 * c.scale, cy - 8 * c.scale, 28 * c.scale, 0, Math.PI * 2);
+                ctx.arc(cx + 46 * c.scale, cy, 22 * c.scale, 0, Math.PI * 2);
+                ctx.fill();
+            });
+
+            // 3. خطوط نسيم الرياح المعتدلة
+            windLines.forEach(w => {
+                w.x += w.speed;
+                if (w.x > 1.1) w.x = -0.15;
+                const wx = w.x * width;
+                const wy = w.y * height + Math.sin(windPhase + w.x * 5) * 4;
+
+                const grad = ctx.createLinearGradient(wx, wy, wx + w.len, wy);
+                grad.addColorStop(0, 'rgba(196, 181, 253, 0)');
+                grad.addColorStop(0.5, isNightMode ? 'rgba(196, 181, 253, 0.22)' : 'rgba(255, 255, 255, 0.35)');
+                grad.addColorStop(1, 'rgba(196, 181, 253, 0)');
+
+                ctx.strokeStyle = grad;
+                ctx.lineWidth = 1.5;
+                ctx.beginPath();
+                ctx.moveTo(wx, wy);
+                ctx.quadraticCurveTo(wx + w.len * 0.5, wy - 6, wx + w.len, wy);
+                ctx.stroke();
+            });
+
+            // 4. رسم الأرض الواسعة المفتوحة
+            const horizonY = height * 0.70;
+            const groundGrad = ctx.createLinearGradient(0, horizonY, 0, height);
+            if (isNightMode) {
+                groundGrad.addColorStop(0, '#1e1042');
+                groundGrad.addColorStop(0.5, '#140a2e');
+                groundGrad.addColorStop(1, '#090418');
+            } else {
+                groundGrad.addColorStop(0, '#5b21b6');
+                groundGrad.addColorStop(0.5, '#4c1d95');
+                groundGrad.addColorStop(1, '#2e1065');
+            }
+
+            ctx.fillStyle = groundGrad;
+            ctx.beginPath();
+            ctx.moveTo(0, horizonY);
+            ctx.quadraticCurveTo(width * 0.5, horizonY - 18, width, horizonY);
+            ctx.lineTo(width, height);
+            ctx.lineTo(0, height);
+            ctx.closePath();
+            ctx.fill();
+
+            // 5. رسم أعشاب الأرض المتمايلة مع الرياح المعتدلة
+            grassBlades.forEach(g => {
+                const baseY = horizonY + 8 + g.yOffset;
+                if (baseY > height) return;
+                const sway = Math.sin(windPhase + g.phase) * 6;
+                ctx.strokeStyle = isNightMode ? 'rgba(139, 92, 246, 0.32)' : 'rgba(196, 181, 253, 0.45)';
+                ctx.lineWidth = 1.4;
+                ctx.beginPath();
+                ctx.moveTo(g.x, baseY);
+                ctx.quadraticCurveTo(g.x + sway * 0.5, baseY - g.h * 0.5, g.x + sway, baseY - g.h);
+                ctx.stroke();
+            });
+
+            // 6. رسم أزهار اللافندر المزروعة كل 10 ثوانٍ
+            flowers.forEach(f => {
+                if (f.growth < 1) {
+                    f.growth = Math.min(1, f.growth + 0.025);
+                }
+                const fx = f.xRatio * width;
+                const fy = f.yRatio * height;
+                const currentH = f.maxHeight * f.growth;
+                const sway = Math.sin(windPhase + f.phase) * (8 * f.growth);
+
+                // ساق الزهرة الأخضر البنفسجي
+                ctx.strokeStyle = isNightMode ? '#4ade80' : '#86efac';
+                ctx.lineWidth = 2.2;
+                ctx.beginPath();
+                ctx.moveTo(fx, fy);
+                ctx.quadraticCurveTo(fx + sway * 0.4, fy - currentH * 0.5, fx + sway, fy - currentH);
+                ctx.stroke();
+
+                // سنبلة زهرة اللافندر البنفسجية المتألقة
+                if (f.growth > 0.35) {
+                    const topX = fx + sway;
+                    const topY = fy - currentH;
+                    const budScale = f.growth;
+
+                    ctx.save();
+                    ctx.shadowColor = '#c084fc';
+                    ctx.shadowBlur = isNightMode ? 12 : 6;
+
+                    const petalColors = ['#c084fc', '#a855f7', '#e879f9', '#9333ea'];
+                    for (let p = 0; p < 5; p++) {
+                        const py = topY + p * 4.5 * budScale;
+                        const pxOffset = (p % 2 === 0 ? -3.5 : 3.5) * budScale;
+                        ctx.fillStyle = petalColors[p % petalColors.length];
+                        ctx.beginPath();
+                        ctx.ellipse(topX + pxOffset, py, 4.2 * budScale, 3 * budScale, 0, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                    // قمة الزهرة
+                    ctx.fillStyle = '#f3e8ff';
+                    ctx.beginPath();
+                    ctx.arc(topX, topY - 2 * budScale, 3.2 * budScale, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.restore();
+                }
+            });
+
+            requestAnimationFrame(animateNature);
+        }
+    </script>
+</body>
+</html>
